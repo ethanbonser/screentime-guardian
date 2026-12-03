@@ -1,0 +1,23 @@
+{
+  "name": "screentime-guardian",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/windows-desktop",
+    "apps/web-extension"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build:extension": "npm run build -w @screentime-guardian/web-extension",
+    "build:desktop": "npm run build -w @screentime-guardian/windows-desktop"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

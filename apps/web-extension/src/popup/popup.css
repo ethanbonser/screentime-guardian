@@ -1,0 +1,169 @@
+:root {
+  color-scheme: dark;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  width: 360px;
+  background: #090e1a;
+  color: #f8fafc;
+}
+
+.sg-popup {
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.sg-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sg-popup-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.sg-popup-sub {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.sg-status-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+
+.sg-timer-card {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1.5px solid rgba(16, 185, 129, 0.5);
+  text-align: center;
+}
+
+.sg-timer-card[data-status="warning"] {
+  border-color: rgba(245, 158, 11, 0.65);
+}
+
+.sg-timer-card[data-status="locked"] {
+  border-color: rgba(239, 68, 68, 0.7);
+}
+
+.sg-timer-display {
+  font-size: 2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.sg-timer-card[data-status="allowed"] .sg-timer-display { color: #6ee7b7; }
+.sg-timer-card[data-status="warning"] .sg-timer-display { color: #fcd34d; }
+.sg-timer-card[data-status="locked"] .sg-timer-display { color: #fca5a5; }
+
+.sg-timer-meta {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+.sg-section {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.sg-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.sg-link-btn {
+  background: none;
+  border: none;
+  color: #818cf8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sg-onboard-form {
+  display: grid;
+  gap: 8px;
+}
+
+.sg-field {
+  display: grid;
+  gap: 3px;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.sg-field input[type="text"],
+.sg-field select {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #020617;
+  color: #f8fafc;
+}
+
+.sg-primary-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #6366f1;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sg-analysis-summary {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+}
+
+.sg-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sg-preset-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sg-preset-btn.is-active {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.sg-err {
+  color: #fca5a5;
+  font-size: 0.76rem;
+}

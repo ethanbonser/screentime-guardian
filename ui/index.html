@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screentime Guardian — UI Preview</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="sg-shell">
+      <header class="sg-preview-bar">
+        <div class="sg-brand">
+          <span class="sg-brand-badge">SG</span>
+          <span>Screentime Guardian</span>
+        </div>
+
+        <div class="sg-preview-controls">
+          <button type="button" class="sg-btn" id="sg-open-onboarding-btn">
+            Sleep &amp; Age Popup
+          </button>
+
+          <div class="sg-pill-group" role="group" aria-label="Simulate timer state">
+            <button type="button" class="sg-pill-btn is-allowed is-active" data-sim-status="allowed">
+              Allowed
+            </button>
+            <button type="button" class="sg-pill-btn is-warning" data-sim-status="warning">
+              Warning
+            </button>
+            <button type="button" class="sg-pill-btn is-locked" data-sim-status="locked">
+              Locked (00:00:00)
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="sg-analysis-mount"></main>
+    </div>
+
+    <div id="sg-widget-mount"></div>
+    <div id="sg-onboarding-mount"></div>
+    <div id="sg-lock-mount"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

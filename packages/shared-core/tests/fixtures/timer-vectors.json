@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "name": "countdown to lock",
+      "initial": { "dailyAllowanceSeconds": 3600, "dayKey": "2026-06-15" },
+      "events": [
+        { "type": "tick", "elapsedSeconds": 3300 },
+        { "type": "tick", "elapsedSeconds": 300 }
+      ],
+      "expect": { "status": "locked", "remainingSeconds": 0, "rewardsClaimedToday": 0, "effects": ["warning_entered", "locked"] }
+    },
+    {
+      "name": "reward unlocks",
+      "initial": { "dailyAllowanceSeconds": 600, "dayKey": "2026-06-15" },
+      "events": [
+        { "type": "tick", "elapsedSeconds": 600 },
+        { "type": "grant_reward" }
+      ],
+      "expect": { "status": "allowed", "remainingSeconds": 1800, "rewardsClaimedToday": 1, "effects": ["locked", "reward_granted", "unlocked"] }
+    },
+    {
+      "name": "cap rejects third reward",
+      "initial": { "dailyAllowanceSeconds": 600, "dayKey": "2026-06-15", "maxDailyRewards": 2 },
+      "events": [
+        { "type": "grant_reward" },
+        { "type": "grant_reward" },
+        { "type": "grant_reward" }
+      ],
+      "expect": { "status": "allowed", "remainingSeconds": 4200, "rewardsClaimedToday": 2, "effects": ["reward_granted", "reward_granted", "reward_rejected"] }
+    },
+    {
+      "name": "new day resets",
+      "initial": { "dailyAllowanceSeconds": 3600, "dayKey": "2026-06-15" },
+      "events": [
+        { "type": "grant_reward" },
+        { "type": "tick", "elapsedSeconds": 1000 },
+        { "type": "new_day", "dayKey": "2026-06-16" }
+      ],
+      "expect": { "status": "allowed", "remainingSeconds": 3600, "rewardsClaimedToday": 0, "effects": ["reward_granted", "day_reset"] }
+    },
+    {
+      "name": "ignores negative tick",
+      "initial": { "dailyAllowanceSeconds": 3600, "dayKey": "2026-06-15" },
+      "events": [{ "type": "tick", "elapsedSeconds": -500 }],
+      "expect": { "status": "allowed", "remainingSeconds": 3600, "rewardsClaimedToday": 0, "effects": [] }
+    }
+  ]
+}

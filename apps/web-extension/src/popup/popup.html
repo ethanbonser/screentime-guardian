@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screentime Guardian</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="sg-popup">
+      <header class="sg-popup-header">
+        <div>
+          <h1 class="sg-popup-title">Screentime Guardian</h1>
+          <p class="sg-popup-sub" id="sg-status-text">Syncing timer...</p>
+        </div>
+        <span class="sg-status-pill" id="sg-status-pill">allowed</span>
+      </header>
+
+      <section class="sg-timer-card" id="sg-timer-card" data-status="allowed">
+        <div class="sg-timer-display" id="sg-timer-display">--:--:--</div>
+        <div class="sg-timer-meta" id="sg-timer-meta">Syncing daily allowance...</div>
+      </section>
+
+      <section class="sg-section">
+        <div class="sg-section-head">
+          <span>Sleep &amp; Age Plan</span>
+          <button type="button" class="sg-link-btn" id="sg-toggle-onboard">Edit Sleep &amp; Age</button>
+        </div>
+
+        <form id="sg-onboard-form" class="sg-onboard-form" hidden>
+          <label class="sg-field">
+            <span>Birth Date (MM/YYYY)</span>
+            <input id="sg-birth-date" type="text" placeholder="MM/YYYY" required />
+          </label>
+          <label class="sg-field">
+            <span>Sex (Optional)</span>
+            <select id="sg-sex">
+              <option value="unspecified">Prefer not to say</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label class="sg-field">
+            <span>Avg Sleep (hrs): <strong id="sg-sleep-val">8</strong></span>
+            <input id="sg-sleep" type="range" min="3" max="14" step="0.5" value="8" />
+          </label>
+          <label class="sg-field">
+            <span>Consistency (0-100): <strong id="sg-cons-val">80</strong></span>
+            <input id="sg-cons" type="range" min="0" max="100" step="5" value="80" />
+          </label>
+          <label class="sg-field">
+            <span>Fatigue (0-10): <strong id="sg-fat-val">3</strong></span>
+            <input id="sg-fat" type="range" min="0" max="10" step="1" value="3" />
+          </label>
+          <div id="sg-onboard-err" class="sg-err" hidden></div>
+          <button type="submit" class="sg-primary-btn">Calculate Recommendations</button>
+        </form>
+
+        <div id="sg-analysis-summary" class="sg-analysis-summary"></div>
+        <div id="sg-presets" class="sg-presets"></div>
+      </section>
+
+      <section class="sg-section">
+        <div class="sg-section-head">
+          <span>Daily +30m Reward Cap</span>
+          <span id="sg-cap-note" style="font-size:0.74rem;color:#94a3b8;">Lowering applies now; raising applies tomorrow</span>
+        </div>
+        <select id="sg-reward-cap" class="sg-field" style="padding:7px 10px;border-radius:8px;background:#020617;color:#f8fafc;border:1px solid rgba(148,163,184,0.35);">
+          <option value="0">0 rewards/day (0m)</option>
+          <option value="1">1 reward/day (30m)</option>
+          <option value="2">2 rewards/day (60m)</option>
+          <option value="3">3 rewards/day (90m)</option>
+          <option value="4">4 rewards/day (120m)</option>
+          <option value="5">5 rewards/day (150m)</option>
+          <option value="6">6 rewards/day (180m)</option>
+          <option value="7">7 rewards/day (210m)</option>
+          <option value="8">8 rewards/day (240m)</option>
+          <option value="9">9 rewards/day (270m)</option>
+          <option value="10">10 rewards/day (300m)</option>
+        </select>
+      </section>
+    </main>
+    <script src="../../dist/popup.js"></script>
+  </body>
+</html>

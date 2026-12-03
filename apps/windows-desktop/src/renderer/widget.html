@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Screentime Guardian Widget</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        overflow: hidden;
+        user-select: none;
+      }
+      .widget {
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: rgba(10, 15, 28, 0.92);
+        border: 2px solid rgba(16, 185, 129, 0.6);
+        color: #f8fafc;
+        display: grid;
+        gap: 6px;
+        -webkit-app-region: drag;
+      }
+      .widget[data-status="warning"] {
+        border-color: rgba(245, 158, 11, 0.75);
+      }
+      .widget[data-status="locked"] {
+        border-color: rgba(239, 68, 68, 0.85);
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #94a3b8;
+      }
+      .time {
+        font-size: 1.75rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        color: #6ee7b7;
+      }
+      .widget[data-status="warning"] .time { color: #fcd34d; }
+      .widget[data-status="locked"] .time { color: #fca5a5; }
+      .controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 6px;
+        -webkit-app-region: no-drag;
+      }
+      .btn {
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        background: rgba(30, 41, 59, 0.9);
+        color: #f8fafc;
+        border-radius: 6px;
+        padding: 2px 7px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="widget" id="sg-desk-widget" data-status="allowed">
+      <div class="top">
+        <span id="sg-desk-status">Allowed</span>
+        <span>Screentime</span>
+      </div>
+      <div class="time" id="sg-desk-time">00:00:00</div>
+      <div class="controls">
+        <div>
+          <button type="button" class="btn" id="sg-scale-down">-</button>
+          <span id="sg-scale-label" style="font-size:0.72rem;color:#cbd5e1;">100%</span>
+          <button type="button" class="btn" id="sg-scale-up">+</button>
+        </div>
+        <div>
+          <button type="button" class="btn" data-corner="top-left">TL</button>
+          <button type="button" class="btn" data-corner="top-right">TR</button>
+          <button type="button" class="btn" data-corner="bottom-left">BL</button>
+          <button type="button" class="btn" data-corner="bottom-right">BR</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./widget.js"></script>
+  </body>
+</html>

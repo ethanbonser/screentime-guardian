@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Screentime Guardian",
+  "version": "0.1.0",
+  "description": "Daily browser screentime timer with healthy recovery activities.",
+  "minimum_chrome_version": "120",
+  "background": {
+    "service_worker": "dist/serviceWorker.js"
+  },
+  "permissions": ["alarms", "storage", "tabs", "scripting", "idle"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/overlay/overlay.js"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "action": {
+    "default_title": "Screentime Guardian",
+    "default_popup": "src/popup/popup.html"
+  }
+}
